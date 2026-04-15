@@ -1,0 +1,23 @@
+title: Goodmaps
+description: Your Smart Map Companion
+url: https://goodappwork.com
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+
+app:
+  ios_id: "657016140"
+  ios_url: "https://apps.apple.com/app/id657016140"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      lang: en

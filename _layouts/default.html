@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/" class="logo">
+        <img src="{{ '/assets/images/icon.png' | relative_url }}" alt="Goodmaps" width="32" height="32">
+        <span>Goodmaps</span>
+      </a>
+      <div class="nav-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% if page.toc %}
+    <div class="doc-layout">
+      <div class="doc-content">
+        {{ content }}
+      </div>
+      <aside class="doc-toc">
+        <div class="toc-inner">
+          <p class="toc-label">On This Page</p>
+          <nav id="toc-nav"></nav>
+        </div>
+      </aside>
+    </div>
+    {% else %}
+    {{ content }}
+    {% endif %}
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <nav class="footer-nav">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a class="email-link" data-user="sam" data-domain="trails360.com">Contact</a>
+      </nav>
+      <p class="copyright">© 2026 GoodMaps. All rights reserved.</p>
+    </div>
+  </footer>
+<script>
+document.querySelectorAll('.email-link').forEach(function(el) {
+  var u = el.dataset.user, d = el.dataset.domain;
+  el.href = 'mailto:' + u + '@' + d;
+});
+
+(function() {
+  var nav = document.getElementById('toc-nav');
+  if (!nav) return;
+  var content = document.querySelector('.doc-content');
+  if (!content) return;
+  var headings = content.querySelectorAll('h2, h3');
+  if (!headings.length) return;
+
+  var ul = document.createElement('ul');
+  headings.forEach(function(h) {
+    var li = document.createElement('li');
+    li.className = h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent.replace(/\p{Emoji_Presentation}/gu, '').trim();
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+  nav.appendChild(ul);
+
+  var links = nav.querySelectorAll('a');
+  function setActive() {
+    var scrollY = window.scrollY + 100;
+    var current = '';
+    headings.forEach(function(h) {
+      if (h.offsetTop <= scrollY) current = h.id;
+    });
+    links.forEach(function(a) {
+      a.classList.toggle('toc-active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+})();
+</script>
+</body>
+</html>
